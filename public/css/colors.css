@@ -1,0 +1,19 @@
+/* ====== Warna Utama Website (colors.css) ====== */
+:root {
+    --primary-color: #004C99;     /* Biru Tua */
+    --accent-color: #FFC300;      /* Kuning Cerah */
+    --background-color: #FFFFFF;  /* Putih Bersih */
+    --secondary-color: #E0E0E0;   /* Abu Muda */
+    --text-color: #212529;        /* Abu Gelap (Teks) */
+}
+
+.card-kelas  { background: linear-gradient(135deg, #4A90E2, #6AA7E6); color: #fff; }
+.card-users  { background: linear-gradient(135deg, #28C76F, #5DD29D); color: #fff; }
+.card-materi { background: linear-gradient(135deg, #FFB300, #FFD76B); color: #fff; }
+.card-kontak { background: linear-gradient(135deg, #EA5455, #F47C7C); color: #fff; }
+
+.badge {
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+}
