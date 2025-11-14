@@ -19,53 +19,14 @@
                 <i class="bi bi-info-circle-fill me-2 text-warning"></i>
                 Tentang <span class="text-dark">Trilingual Learning</span>
             </h4>
-            <p class="text-secondary mb-2">
+            <p class=" mb-2">
                 <strong>Trilingual Learning</strong> adalah inovasi pembelajaran digital yang menggabungkan teknologi dan penguasaan bahasa <strong>Indonesia</strong>, <strong>Jawa</strong>, dan <strong>Inggris</strong>. 
                 Platform ini dirancang agar siswa dapat belajar secara fleksibel — kapan pun dan di mana pun — dengan pengalaman belajar yang interaktif, adaptif, dan modern.
             </p>
-            <p class="text-muted" style="font-size:0.95rem;">
+            <p class="" style="font-size:0.95rem;">
                 <i class="bi bi-people-fill me-1"></i>
                 Kami berkomitmen menghadirkan pendidikan bahasa yang inspiratif, relevan, dan mendukung potensi setiap siswa.
             </p>
-        </div>
-    </div>
-
-    {{-- 🚀 Fitur Unggulan --}}
-    <h4 class="fw-bold text-primary mb-3">
-        <i class="bi bi-stars me-2 text-warning"></i>Fitur Unggulan
-    </h4>
-    <div class="row g-3 mb-4">
-        {{-- Card 1 --}}
-        <div class="col-12 col-sm-6 col-md-4">
-            <div class="card border-0 shadow-sm text-center rounded-4 h-100 hover-lift" style="background: #E3F2FD;">
-                <div class="card-body py-4">
-                    <div class="mb-3 fs-2 text-primary"><i class="bi bi-journal-bookmark"></i></div>
-                    <h6 class="fw-bold text-primary mb-2">Materi Pembelajaran</h6>
-                    <p class="text-muted mb-0">Akses berbagai materi bahasa yang menarik, interaktif, dan mudah dipahami.</p>
-                </div>
-            </div>
-        </div>
-
-        {{-- Card 2 --}}
-        <div class="col-12 col-sm-6 col-md-4">
-            <div class="card border-0 shadow-sm text-center rounded-4 h-100 hover-lift" style="background: #FFF8E1;">
-                <div class="card-body py-4">
-                    <div class="mb-3 fs-2 text-warning"><i class="bi bi-bookmark-heart"></i></div>
-                    <h6 class="fw-bold text-warning mb-2">Fitur Bookmark</h6>
-                    <p class="text-muted mb-0">Simpan materi favorit agar mudah diakses kapan pun kamu butuh.</p>
-                </div>
-            </div>
-        </div>
-
-        {{-- Card 3 --}}
-        <div class="col-12 col-sm-6 col-md-4">
-            <div class="card border-0 shadow-sm text-center rounded-4 h-100 hover-lift" style="background: #E8F5E9;">
-                <div class="card-body py-4">
-                    <div class="mb-3 fs-2 text-success"><i class="bi bi-laptop"></i></div>
-                    <h6 class="fw-bold text-success mb-2">Akses Mudah & Responsif</h6>
-                    <p class="text-muted mb-0">Dapat diakses di berbagai perangkat dengan tampilan ramah pengguna.</p>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -75,7 +36,7 @@
             <h5 class="text-primary fw-bold mb-3">
                 <i class="bi bi-bullseye me-2 text-warning"></i>Visi & Misi
             </h5>
-            <ul class="text-muted mb-0 ps-3" style="line-height: 1.8;">
+            <ul class=" mb-0 ps-3" style="line-height: 1.8;">
                 <li>Meningkatkan kualitas pembelajaran bahasa dengan teknologi digital yang inspiratif.</li>
                 <li>Mengembangkan sistem belajar yang adaptif dan menyenangkan bagi siswa.</li>
                 <li>Mendukung siswa menjadi pembelajar mandiri, kreatif, dan berdaya saing global.</li>

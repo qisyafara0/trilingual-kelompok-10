@@ -68,14 +68,14 @@
                             </span>
                             <form action="{{ route('logout') }}" method="POST" class="d-inline">
                                 @csrf
-                                <button class="btn btn-outline-light btn-sm d-flex align-items-center">
+                                <button class="btn btn-outline-light btn-sm d-flex align-items-center btn-style5">
                                     <i class="bi bi-box-arrow-right me-1"></i> Logout
                                 </button>
                             </form>
                         </li>
                     @else
                         <li class="nav-item">
-                            <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm d-flex align-items-center">
+                            <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm d-flex align-items-center btn-style5">
                                 <i class="bi bi-box-arrow-in-right me-1"></i> Login
                             </a>
                         </li>

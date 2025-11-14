@@ -50,7 +50,7 @@
 
     {{-- Tombol Kirim --}}
     <div class="text-end">
-        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm hover-glow">
+        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm hover-glow btn-style5">
             <i class="bi bi-send-fill me-1 text-warning"></i>Kirim Pesan
         </button>
     </div>

@@ -5,6 +5,7 @@
     --background-color: #FFFFFF;  /* Putih Bersih */
     --secondary-color: #E0E0E0;   /* Abu Muda */
     --text-color: #212529;        /* Abu Gelap (Teks) */
+    --kuning-soft: linear-gradient(135deg, #FFB300, #FFD76B); color: #fff;
 }
 
 .card-kelas  { background: linear-gradient(135deg, #4A90E2, #6AA7E6); color: #fff; }

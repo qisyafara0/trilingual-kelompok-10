@@ -14,38 +14,13 @@
 @section('content')
 <div class="container-md py-3 px-3">
 
-    {{-- 🌟 Header dengan Logo & Info Akun --}}
-<div class="d-flex justify-content-center mb-4 fade-in">
-    <div class="card  border-0 text-center"
-         style="max-width: 400px; width: 100%;  color: var(--text-color);">
-        <div class="card-body d-flex flex-column align-items-center justify-content-center py-4">
-            
-            {{-- Logo --}}
-            <img src="{{ asset('images/logo-trilingual.png') }}" 
-                 alt="Trilingual Icon" 
-                 class="img-fluid mb-3"
-                 style="max-width: 160px; height: auto;">
-            
-            {{-- Teks Selamat Datang --}}
-            <p class="text-muted mb-1">Selamat datang kembali 
-            </p>
-
-            {{-- Nama & Kelas --}}
-            <h5 class="fw-bold mb-1 mt-2" style="color: var(--primary-color);">
-                {{ $user->nama ?? $user->name }}
-            </h5>
-
-            {{-- Tombol Profil --}}
-            <a href="{{ route('siswa.profile') }}" 
-               class="btn rounded-pill px-4 mt-2 fw-semibold"
-               style="border: 2px solid var(--primary-color); color: var(--primary-color); background-color: #fff;">
-                <i class="bi bi-person-circle me-1"></i> Lihat Profil
-            </a>
-
-        </div>
+    {{-- 🌟 Banner --}}
+    <div class="mb-4 text-center">
+        <img src="{{ asset('images/hero.png') }}" 
+             alt="SMK N 1 SAYUNG" 
+             class="img-fluid rounded-4 shadow-sm w-100" 
+             style="max-height: 300px; object-fit: cover;">
     </div>
-</div>
-
 
     {{-- 📘 Info Platform (melebar penuh di bawah Info Akun) --}}
     <div class="col-12 mb-5  fade-in">
@@ -67,30 +42,39 @@
             </div>
         </div>
     </div>
+{{-- 📚 Materi yang Disajikan --}}
+<h4 class="mb-3 fw-bold fade-in" style="color: var(--primary-color);">
+    Materi yang Disajikan
+</h4>
+<div class="row g-3 mb-4 fade-in">
+    @php
+        $categories = [
+            ['nama'=>'Bahasa Indonesia', 'icon'=>'bi-book', 'bg'=>'#E3F2FD', 'color'=>'var(--primary-color)'],
+            ['nama'=>'Bahasa Jawa', 'icon'=>'bi-chat-dots', 'bg'=>'#FFF8E1', 'color'=>'var(--accent-color)'],
+            ['nama'=>'Bahasa Inggris', 'icon'=>'bi-globe', 'bg'=>'#E8F5E9', 'color'=>'#28C76F'],
+        ];
+    @endphp
 
-    {{-- 📚 Materi yang Disajikan --}}
-    <h4 class="mb-3 fw-bold  fade-in" style="color: var(--primary-color);">Materi yang Disajikan</h4>
-    <div class="row g-3 mb-4  fade-in">
-        @php
-            $categories = [
-                ['nama'=>'Bahasa Indonesia', 'icon'=>'bi-book', 'bg'=>'#E3F2FD', 'color'=>'var(--primary-color)'],
-                ['nama'=>'Bahasa Jawa', 'icon'=>'bi-chat-dots', 'bg'=>'#FFF8E1', 'color'=>'var(--accent-color)'],
-                ['nama'=>'Bahasa Inggris', 'icon'=>'bi-globe', 'bg'=>'#E8F5E9', 'color'=>'#28C76F'],
-            ];
-        @endphp
-        @foreach($categories as $cat)
+    @foreach($categories as $cat)
         <div class="col-12 col-sm-6 col-md-4">
-            <div class="card text-center border-0 shadow h-100" style="background: {{ $cat['bg'] }};">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center">
-                    <div class="mb-2" style="font-size:2.5rem; color: {{ $cat['color'] }};">
-                        <i class="bi {{ $cat['icon'] }}"></i>
+            {{-- 🔗 Langsung arahkan ke materi dengan kategori_bahasa --}}
+            <a href="{{ route('siswa.materi.index', ['kategori_bahasa' => $cat['nama']]) }}" 
+               class="text-decoration-none d-block hover-scale">
+                <div class="card text-center border-0 shadow-sm h-100" 
+                     style="background: {{ $cat['bg'] }}; transition: all 0.3s ease;">
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center py-4">
+                        <div class="mb-2" style="font-size:2.5rem; color: {{ $cat['color'] }};">
+                            <i class="bi {{ $cat['icon'] }}"></i>
+                        </div>
+                        <h5 class="fw-bold mb-0" style="color: {{ $cat['color'] }};">
+                            {{ $cat['nama'] }}
+                        </h5>
                     </div>
-                    <h5 class="fw-bold mb-1" style="color: {{ $cat['color'] }};">{{ $cat['nama'] }}</h5>
                 </div>
-            </div>
+            </a>
         </div>
-        @endforeach
-    </div>
+    @endforeach
+</div>
 
     {{-- 💡 Motivasi Belajar --}}
     <div class="row mb-4  fade-in">

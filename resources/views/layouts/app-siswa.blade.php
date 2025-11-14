@@ -7,16 +7,18 @@
     <link rel="stylesheet" href="{{ asset('css/colors.css') }}">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+
+</style>
 
 @include('layouts.partials.base-style')
-
     @yield('css')
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm d-flex align-items-center">
         <div class="container">
             <!-- Logo -->
             <a class="navbar-brand fw-bold text-uppercase" href="{{ route('siswa.beranda') }}">
@@ -24,10 +26,11 @@
             </a>
 
             <!-- Toggler -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
 
             <!-- Menu -->
             <div class="collapse navbar-collapse" id="mainNav">
@@ -54,29 +57,30 @@
                         </a>
                     </li>
                 </ul>
-
                 <!-- Auth kanan -->
-                <ul class="navbar-nav d-flex align-items-center">
-    @auth
-        <li class="nav-item d-flex align-items-center">
-            <a href="{{ route('siswa.profile') }}" class="text-light me-2 fw-semibold d-flex align-items-center text-decoration-none">
-                <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->nama }}
-            </a>
-            <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                @csrf
-                <button class="btn btn-outline-light btn-sm d-flex align-items-center">
-                    <i class="bi bi-box-arrow-right me-1"></i> Logout
-                </button>
-            </form>
-        </li>
-    @else
-        <li class="nav-item">
-            <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm d-flex align-items-center">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Login
-            </a>
-        </li>
-    @endauth
-</ul>
+                @auth
+<div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
+    <a href="{{ route('siswa.profile') }}" 
+       class="btn btn-style5 text-dark  btn-sm fw-semibold d-flex align-items-center">
+        <i class="bi bi-person-circle me-1"></i> 
+        <span class="user-name text-truncate">{{ Auth::user()->nama }}</span>
+    </a>
+
+    <form action="{{ route('logout') }}" method="POST" class="m-0">
+        @csrf
+        <button class="btn btn-style5 text-dark  btn-sm d-flex align-items-center">
+            <i class="bi bi-box-arrow-right me-1"></i> Logout
+        </button>
+    </form>
+</div>
+@else
+<div class="mt-2 mt-lg-0">
+    <a href="{{ route('login') }}" 
+       class="btn btn-style5  text-dark  btn-sm fw-semibold d-flex align-items-center">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+    </a>
+</div>
+@endauth
 
             </div>
         </div>
@@ -89,63 +93,46 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="mt-auto">
-        <div class="footer-main">
-            <div class="container py-4">
-                <div class="row gy-4 text-center text-md-start align-items-center">
-                    <!-- Kolom 1 -->
-                    <div class="col-md-5">
-                        <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-3">
-                            <img src="{{ asset('images/logo-trilingual-nav.png') }}" alt="Logo E-Learning" style="height: 45px;">
-                            <h5 class="fw-bold ms-2 mb-0">E-Learning Trilingual</h5>
-                        </div>
-                        <p class="mb-1 small">
-                            Jl. Raya Semarang Demak Km 14 Onggorawe<br>
-                            Kec. Sayung, Kab. Demak, Jawa Tengah 59563
-                        </p>
-                    </div>
-
-                    <!-- Kolom 2 -->
-                    <div class="col-md-3">
-                        <h6 class="fw-bold text-uppercase mb-3">Navigasi</h6>
-                        <ul class="list-unstyled mb-0">
-                            <li class="mb-2">
-                                <a href="{{ route('siswa.beranda') }}"><i class="bi bi-house-door me-1"></i> Beranda</a>
-                            </li>
-                            <li class="mb-2">
-                                <a href="{{ route('siswa.materi.index') }}"><i class="bi bi-journal-bookmark me-1"></i> Materi</a>
-                            </li>
-                            <li class="mb-2">
-                                <a href="{{ route('siswa.about') }}"><i class="bi bi-info-circle me-1"></i> Tentang</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('siswa.contact.create') }}"><i class="bi bi-info-circle me-1"></i> Kontak</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Kolom 3 -->
-                    <div class="col-md-4">
-                        <h6 class="fw-bold text-uppercase mb-3">Ikuti Kami</h6>
-                        <div class="d-flex justify-content-center justify-content-md-start gap-3 fs-5">
-                            <a href="https://instagram.com/smkn1sayungdemak" target="_blank"><i class="bi bi-instagram"></i></a>
-                            <a href="https://www.facebook.com/smkn1sayungdemak"><i class="bi bi-facebook"></i></a>
-                            <a href="https://x.com/smknsayungdemak"><i class="bi bi-twitter-x"></i></a>
-                            <a href="https://www.youtube.com/@SMKN1SayungDemak"><i class="bi bi-youtube"></i></a>
-                            <a href="https://www.tiktok.com/@smkn1sayungdemak"><i class="bi bi-tiktok"></i></a>
-                        </div>
-                    </div>
+<!-- FOOTER -->
+<footer class="mt-auto">
+    <!-- Bagian utama -->
+    <div class="footer-main text-center py-4 fade-in">
+        <div class="container">
+            <!-- Logo + Nama -->
+            <div class="d-flex flex-column align-items-center mb-2">
+                <div class="d-flex align-items-center justify-content-center mb-2">
+                    <img src="{{ asset('images/logo-trilingual-nav.png') }}" 
+                         alt="Logo E-Learning" 
+                         style="height: 40px; margin-right: 8px;">
+                    <h6 class="fw-bold mb-0">E-Learning Trilingual</h6>
                 </div>
+                <p class="mb-0 small">
+                    SMK Negeri 1 Sayung – Jl. Raya Semarang Demak Km 14 Onggorawe, Sayung, Demak, Jawa Tengah 59563
+                </p>
             </div>
-        </div>
 
-        <div class="footer-bottom">
-            <div class="container text-center small">
-                &copy; {{ date('Y') }} <strong>E-Learning Trilingual</strong> | SMK Negeri 1 Sayung<br>
-                Seluruh hak cipta dilindungi. Dikembangkan oleh <strong>Tim IT E-Learning Trilingual</strong>.
+            <!-- Sosial media -->
+            <div class="d-flex justify-content-center gap-3 fs-5 mt-3">
+                <a href="https://instagram.com/smkn1sayungdemak" target="_blank"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.facebook.com/smkn1sayungdemak" target="_blank"><i class="bi bi-facebook"></i></a>
+                <a href="https://x.com/smknsayungdemak" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                <a href="https://www.youtube.com/@SMKN1SayungDemak" target="_blank"><i class="bi bi-youtube"></i></a>
+                <a href="https://www.tiktok.com/@smkn1sayungdemak" target="_blank"><i class="bi bi-tiktok"></i></a>
             </div>
         </div>
-    </footer>
+    </div>
+
+    <!-- Garis pemisah -->
+    <div class="border-top" style="border-color: var(--primary-color);"></div>
+
+    <!-- Credit -->
+    <div class="footer-bottom text-center">
+        &copy; {{ date('Y') }} <strong>E-Learning Trilingual</strong> | SMK Negeri 1 Sayung<br>
+        Dikembangkan oleh <strong>Tim IT E-Learning Trilingual</strong>.
+    </div>
+</footer>
+
+
 
     <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

@@ -87,7 +87,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-3" id="loginBtn">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-3 " id="loginBtn">
                         <span id="loginText">LOGIN</span>
                         <div id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status"></div>
                     </button>

@@ -25,9 +25,18 @@
             <i class="bi bi-translate me-1"></i>{{ $materi->kategori_bahasa }}
         </span>
 
-        <span class="badge px-3 py-2 fw-semibold text-primary"
-              style="background: #E3F2FD; border: 1px solid #90CAF9; border-radius: 30px;">
-            <i class="bi bi-mortarboard me-1 text-primary"></i>Kelas {{ $materi->kelas }}
+        @php
+            $warnaKelas = match($materi->kelas) {
+                'X' => 'linear-gradient(135deg, #4A90E2, #6AA7E6)', // biru
+                'XI' => 'linear-gradient(135deg, #FFC300, #FFD95C)',      // kuning
+                'XII' => 'linear-gradient(135deg, #28C76F, #5DD29D)',  // hijau
+                default => 'linear-gradient(135deg, #9E9E9E, #E0E0E0)',
+            };
+        @endphp
+
+        <span class="text-dark badge px-3 py-2 text-white fw-semibold"
+              style="background: {{ $warnaKelas }}; border-radius: 30px;">
+            <i class="bi bi-mortarboard me-1"></i>Kelas {{ $materi->kelas }}
         </span>
 
         {{-- ⭐ Bookmark Action --}}
@@ -50,7 +59,7 @@
                 <form action="{{ route('siswa.bookmark.store', $materi->id) }}" method="POST" class="m-0">
                     @csrf
                     <button type="submit" 
-                            class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-semibold d-flex align-items-center"
+                            class="btn btn-outline-warning btn-sm rounded-pill text-dark px-3 fw-semibold d-flex align-items-center btn-style5"
                             title="Tambah Bookmark">
                         <i class="bi bi-star me-1"></i> Simpan
                     </button>

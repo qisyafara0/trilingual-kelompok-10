@@ -29,7 +29,7 @@
 
                 <div class="text-end">
                     <a href="{{ route('siswa.password.change-password', ['id' => auth()->user()->id]) }}" 
-                       class="btn btn-warning fw-semibold shadow-sm px-3 py-2 responsive-btn">
+                       class="btn btn-primary btn-sm fw-semibold d-flex align-items-center btn-style5">
                         <i class="bi bi-key-fill me-1"></i> Ubah Password
                     </a>
                 </div>

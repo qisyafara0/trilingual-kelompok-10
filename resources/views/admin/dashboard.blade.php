@@ -93,7 +93,7 @@
                 <p class="card-text text-secondary mb-0">{{ ucfirst(auth()->user()->role) }}</p>
             </div>
             <a href="{{ route('admin.password.change-password', ['id' => auth()->user()->id]) }}" 
-               class="btn btn-outline-warning btn-sm fw-semibold">
+               class="btn btn-outline-warning btn-sm fw-semibold btn-style5">
                 <i class="bi bi-key-fill"></i> Ganti Password
             </a>
         </div>
